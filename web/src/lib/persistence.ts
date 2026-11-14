@@ -1,3 +1,4 @@
+import type { WeatherLayerId } from '../components/radar'
 import type { DebugLogProps, LocationCache, LocationProps, SourceWeather } from './types'
 
 const storageKey = 'weather'
@@ -8,6 +9,7 @@ interface Persistence {
   debugLogs: DebugLogProps[]
   lastLoadedLocation: LocationProps
   lastLoadedWeather: SourceWeather
+  radarLayer: WeatherLayerId
   recentLocations: LocationProps[]
 }
 

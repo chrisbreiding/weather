@@ -72,13 +72,13 @@
     width: 10em;
   }
 
-  iframe {
-    border: none;
-    height: 50em;
-    left: -20em;
-    position: absolute;
-    top: -20em;
-    width: 50em;
+  .radar-map {
+    background: $windy;
+    height: 100%;
+    // contain leaflet's z-indexes so the preview map doesn't render above
+    // the full-screen map or the radar cover
+    isolation: isolate;
+    width: 100%;
   }
 
   .radar-cover {
@@ -97,26 +97,27 @@
     }
   }
 
-  button {
+  .radar-close {
     align-items: center;
-    background: #333;
-    border: solid 2px $lightest;;
+    background: $lightest;
+    border: 2px solid rgba(0, 0, 0, 0.2);
     border-radius: 50%;
     display: none;
-    height: 3.5em;
+    height: 2.5em;
     justify-content: center;
     position: absolute;
     right: 0.6em;
     top: 0.6em;
-    width: 3.7em;
+    width: 2.5em;
+    z-index: 1001;
 
     &:hover {
-      background: lighten(#333, 20%);
+      background: #f4f4f4;
     }
 
     .icon {
-      color: $lightest;
-      font-size: 2em;
+      color: black;
+      font-size: 1.5em;
     }
   }
 
@@ -125,8 +126,7 @@
     margin-left: 0;
 
     &,
-    .radar-container,
-    iframe {
+    .radar-container {
       bottom: 0;
       height: 100%;
       left: 0;
@@ -140,8 +140,100 @@
       display: none;
     }
 
-    button {
+    .radar-close {
       display: flex;
+    }
+  }
+
+  .radar-controls {
+    align-items: center;
+    bottom: 1.5em;
+    display: flex;
+    flex-direction: column;
+    left: 50%;
+    pointer-events: none;
+    position: fixed;
+    transform: translateX(-50%);
+    width: calc(100% - 2em);
+    max-width: 24em;
+    z-index: 1001;
+  }
+
+  .radar-legend,
+  .radar-layers {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 0.5em;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+    pointer-events: auto;
+  }
+
+  .radar-legend {
+    box-sizing: border-box;
+    font-size: 0.8em;
+    margin-bottom: 0.6em;
+    padding: 0.5em 0.8em;
+    width: 100%;
+  }
+
+  .radar-legend-group {
+    align-items: center;
+    display: flex;
+
+    & + .radar-legend-group {
+      margin-top: 0.3em;
+    }
+  }
+
+  .radar-legend-group-label {
+    margin-right: 0.6em;
+    width: 2.5em;
+  }
+
+  .radar-legend-scale {
+    flex-grow: 1;
+  }
+
+  .radar-legend-bins {
+    border-radius: 0.2em;
+    display: flex;
+    height: 0.6em;
+    overflow: hidden;
+
+    span {
+      flex-grow: 1;
+    }
+  }
+
+  .radar-legend-range {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.1em;
+  }
+
+  .radar-layers {
+    display: flex;
+    overflow: hidden;
+
+    button {
+      background: none;
+      border: none;
+      border-right: solid 1px $border;
+      cursor: pointer;
+      font-size: 1em;
+      padding: 0.6em 1.2em;
+
+      &:last-child {
+        border-right: none;
+      }
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
+
+      &.is-selected {
+        background: $wind;
+        color: $lightest;
+      }
     }
   }
 }

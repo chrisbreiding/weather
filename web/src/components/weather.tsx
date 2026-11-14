@@ -54,6 +54,7 @@ export const Weather = observer(({ locationStore, weatherStore }: WeatherProps) 
         controls={true}
         location={locationStore.current!}
         onClose={setShowingRadar(false)}
+        updatedTimestamp={weatherStore.updatedTimestamp}
         zoom={10}
       />
     </div>

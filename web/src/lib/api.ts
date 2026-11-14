@@ -102,3 +102,12 @@ export async function getWeather (location: string) {
     throw error
   }
 }
+
+export function getWeatherMapTileUrl (element: string, updatedTimestamp: number) {
+  // __t ensures tiles are re-fetched when the weather is refreshed
+  return `${BASE_URL}/weather-map/tile/${element}/{z}/{x}/{y}.webp?time=latest&unitGroup=us&__t=${updatedTimestamp}`
+}
+
+export async function getWeatherMapLegend<T> (element: string) {
+  return request<T>(`${BASE_URL}/weather-map/legend/${element}?unitGroup=us`)
+}
