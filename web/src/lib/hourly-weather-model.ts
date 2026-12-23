@@ -176,8 +176,14 @@ export class HourlyWeather {
   }
 
   get weekEndTimestamp () {
-    const latestTime = Math.max(...this.hours.map((hour) => hour.time))
+    // anchor the right edge on the first day (like weekStartTimestamp) plus the
+    // number of days through the end of the visible range. anchoring on the
+    // latest hour instead would require the hourly data to include the trailing
+    // midnight that closes the final day; when the api returns exactly N * 24
+    // hours (no trailing boundary point), that approach drops the last day and
+    // the charts render one fewer day than the days list.
+    const earliestTime = Math.min(...this.hours.map((hour) => hour.time))
 
-    return dayjs.unix(latestTime).startOf('day').unix() - ((chartState.totalDays - chartState.endDayIndex) * 60 * 60 * 24)
+    return dayjs.unix(earliestTime).startOf('day').unix() + (chartState.endDayIndex * 60 * 60 * 24)
   }
 }
